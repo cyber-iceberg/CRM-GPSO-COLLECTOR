@@ -4,12 +4,14 @@
 //  GPSO COLLECTOR · Menú hamburguesa (drawer)  ·  app/components/MenuDrawer.jsx
 //  Botón que abre un panel lateral con la navegación de la plataforma.
 //  Reutilizable en cualquier página (Home, Central, VIP...).
+//  · "Cambiar contraseña" → /auth/nueva-contrasena
+//  · El panel queda por encima de la barra inferior del móvil y hace scroll.
 // =====================================================================
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '../../lib/supabase/client';
-import { Menu, X, Home, Target, Gem, UploadCloud, User, ShieldCheck, LogOut, Moon, Sun } from 'lucide-react';
+import { Menu, X, Home, Target, Gem, UploadCloud, User, KeyRound, ShieldCheck, LogOut, Moon, Sun } from 'lucide-react';
 
 // URL de la app de Albert (subir unidades). Cambiar aquí cuando esté lista.
 const URL_STOCK = 'https://gpsocollector.com/acceso';
@@ -64,6 +66,7 @@ export default function MenuDrawer({ perfil, email }) {
 
         <div className="dsep" />
         <a className="mitem" onClick={() => ir('/cuenta')}><span className="ico"><User size={18} /></span><div>Mi cuenta<small>Perfil y ajustes</small></div></a>
+        <a className="mitem" onClick={() => ir('/auth/nueva-contrasena')}><span className="ico"><KeyRound size={18} /></span><div>Cambiar contraseña<small>Pon una nueva</small></div></a>
         {esAdmin && (
           <a className="mitem" onClick={() => ir('/admin')}><span className="ico"><ShieldCheck size={18} /></span><div>Administración<small>Gestión de la plataforma</small></div></a>
         )}
@@ -76,7 +79,15 @@ export default function MenuDrawer({ perfil, email }) {
         </a>
         <a className="mitem salir" onClick={salir}><span className="ico"><LogOut size={18} /></span><div>Cerrar sesión</div></a>
       </div>
+
+      {/* El menú va POR ENCIMA de la barra inferior del móvil (Inicio · Peritar · Leads…)
+          y se puede desplazar, para que "Cerrar sesión" nunca quede tapado. */}
+      <style jsx global>{`
+        .scrim{z-index:1000 !important}
+        .drawer{z-index:1001 !important;height:100dvh !important;max-height:100dvh !important;overflow-y:auto !important;
+          -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important}
+        .drawer .mspacer{min-height:12px}
+      `}</style>
     </>
   );
 }
-
